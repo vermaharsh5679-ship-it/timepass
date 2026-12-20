@@ -1,26 +1,81 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Luxury Beauty Atelier Palette */
+  --color-ivory: #faf7f2;
+  --color-cream: #f3ede3;
+  --color-sand: #e8ded0;
+  --color-champagne: #9e7e4d;
+  --color-champagne-dark: #806438;
+  --color-champagne-light: #c9aa79;
+  --color-hairline: #ddd2c2;
+  --color-espresso: #211b18;
+  --color-obsidian: #181310;
+  --color-taupe: #61554d;
+  --color-taupe-light: #8a7c72;
+  --color-whatsapp: #256f54;
+  --color-whatsapp-hover: #1d5943;
+
+  /* Typography */
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: #faf7f2;
+  color: #211b18;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #faf7f2;
+  color: #211b18;
+  overflow-x: hidden;
+}
+
+/* Subtle selection styling */
+::selection {
+  background-color: #e8ded0;
+  color: #211b18;
+}
+
+/* Editorial hairline underline link transition */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0.7;
+}
+
+.editorial-link:hover::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
